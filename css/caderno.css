@@ -1,0 +1,134 @@
+/* BARRA DE CONTROLE DO CADERNO */
+.barra-caderno {
+  display: flex;
+  gap: 20px;
+  background: var(--bg);
+  border: 1px solid var(--borda);
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.controle-grupo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.controle-grupo label {
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--texto-sec);
+}
+
+.controle-grupo select {
+  background: var(--card);
+  color: var(--texto);
+  border: 1px solid var(--borda);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+}
+
+.controle-grupo select:focus {
+  border-color: var(--accent);
+}
+
+/* BASE DA FOLHA / LOUSA */
+.folha-escrita {
+  flex: 1;
+  width: 100%;
+  border-radius: 10px;
+  padding: 20px 24px;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 16px;
+  line-height: 28px; /* Altura exata para alinhar com as linhas */
+  resize: none;
+  outline: none;
+  border: 2px solid var(--borda);
+  box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.45);
+  background-attachment: local;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+/* ================= CORES DE FUNDO ================= */
+
+/* 1. Totalmente Negro (Lousa) */
+.folha-negra {
+  background-color: #080808;
+  color: #f8fafc;
+  caret-color: #00e5ff;
+  --linha-cor: rgba(255, 255, 255, 0.12);
+  --ponto-cor: rgba(255, 255, 255, 0.25);
+  text-shadow: 0 0 1px rgba(255, 255, 255, 0.3);
+}
+
+/* 2. Lousa Verde Clássica */
+.folha-verde {
+  background-color: #132a1c;
+  color: #f0fdf4;
+  caret-color: #86efac;
+  --linha-cor: rgba(255, 255, 255, 0.14);
+  --ponto-cor: rgba(255, 255, 255, 0.28);
+  text-shadow: 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+/* 3. Lousa Azul Escuro */
+.folha-azul {
+  background-color: #0f172a;
+  color: #e2e8f0;
+  caret-color: #38bdf8;
+  --linha-cor: rgba(148, 163, 184, 0.16);
+  --ponto-cor: rgba(148, 163, 184, 0.3);
+}
+
+/* 4. Caderno Branco */
+.folha-branca {
+  background-color: #ffffff;
+  color: #0f172a;
+  caret-color: #2563eb;
+  --linha-cor: rgba(37, 99, 235, 0.2);
+  --ponto-cor: rgba(100, 116, 139, 0.35);
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.08);
+}
+
+/* 5. Papel Amarelado (Vintage) */
+.folha-creme {
+  background-color: #fef3c7;
+  color: #292524;
+  caret-color: #b45309;
+  --linha-cor: rgba(180, 83, 9, 0.2);
+  --ponto-cor: rgba(120, 113, 108, 0.35);
+  box-shadow: inset 0 0 15px rgba(180, 83, 9, 0.1);
+}
+
+/* ================= MODELOS DE FOLHA ================= */
+
+/* 1. Liso */
+.modelo-liso {
+  background-image: none;
+}
+
+/* 2. Pautado (Linhas horizontais alinhadas ao texto) */
+.modelo-pautado {
+  background-image: linear-gradient(to bottom, transparent 27px, var(--linha-cor) 28px);
+  background-size: 100% 28px;
+  background-position: 0 20px;
+}
+
+/* 3. Milimetrado / Quadriculado */
+.modelo-milimetrado {
+  background-image: 
+    linear-gradient(to right, var(--linha-cor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--linha-cor) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* 4. Pontilhado (Bullet Journal) */
+.modelo-pontilhado {
+  background-image: radial-gradient(var(--ponto-cor) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}

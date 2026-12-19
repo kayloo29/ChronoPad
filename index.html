@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChronoPad — Caderno & Organizador Interativo</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/caderno.css" />
+</head>
+<body class="tema-cyber">
+
+  <!-- TELA DE BLOQUEIO (SENHA) -->
+  <div id="tela-login" class="overlay-login escondido">
+    <div class="card-login">
+      <div class="badge-lock">🔒 ACESSO PROTEGIDO</div>
+      <h1>CHRONOPAD</h1>
+      <p>Digite sua senha para abrir seus cadernos</p>
+      <input type="password" id="input-senha-login" placeholder="Sua senha..." />
+      <button id="btn-entrar">DESBLOQUEAR</button>
+      <span id="msg-erro-login" class="erro-msg"></span>
+    </div>
+  </div>
+
+  <!-- ESTRUTURA PRINCIPAL -->
+  <div class="app-container">
+
+    <!-- BARRA LATERAL -->
+    <aside class="sidebar">
+      <div class="logo-area">
+        <h2>CHRONO<span>PAD</span></h2>
+      </div>
+
+      <div class="relogio-box">
+        <div id="relogio-hora">00:00:00</div>
+        <div id="relogio-data">Carregando...</div>
+      </div>
+
+      <nav class="menu">
+        <button class="nav-btn ativo" data-aba="notas">📓 Bloco de Notas</button>
+        <button class="nav-btn" data-aba="calendario">📅 Calendário</button>
+        <button class="nav-btn" data-aba="config">⚙️ Configurações</button>
+      </nav>
+
+      <button id="btn-bloquear-agora" class="btn-lock escondido">🔒 Bloquear Tela</button>
+    </aside>
+
+    <!-- ÁREA DE CONTEÚDO -->
+    <main class="conteudo">
+
+      <!-- ABA 1: BLOCO DE NOTAS / CADERNO -->
+      <section id="aba-notas" class="aba ativa">
+        <div class="notas-layout">
+
+          <!-- LISTA DE BLOCOS -->
+          <div class="painel-lista">
+            <div class="topo-painel">
+              <h3>MEUS BLOCOS</h3>
+              <button id="btn-nova-nota" class="btn-acao">+ Novo</button>
+            </div>
+            <ul id="lista-notas"></ul>
+          </div>
+
+          <!-- LOUSA / CADERNO INTERATIVO -->
+          <div class="painel-editor">
+            <div class="topo-editor">
+              <input type="text" id="titulo-nota-atual" placeholder="Título do caderno ou nota..." />
+              <div class="acoes-editor">
+                <button id="btn-salvar-nota" class="btn-acao">💾 Salvar</button>
+                <button id="btn-excluir-nota" class="btn-perigo">🗑️ Excluir</button>
+              </div>
+            </div>
+
+            <!-- BARRA DE PERSONALIZAÇÃO DA FOLHA -->
+            <div class="barra-caderno">
+              <div class="controle-grupo">
+                <label for="select-cor-folha">Fundo:</label>
+                <select id="select-cor-folha">
+                  <option value="folha-negra">Totalmente Negro (Lousa)</option>
+                  <option value="folha-verde">Lousa Verde Clássica</option>
+                  <option value="folha-azul">Lousa Azul Escuro</option>
+                  <option value="folha-branca">Caderno Branco</option>
+                  <option value="folha-creme">Papel Amarelado (Vintage)</option>
+                </select>
+              </div>
+
+              <div class="controle-grupo">
+                <label for="select-modelo-folha">Modelo:</label>
+                <select id="select-modelo-folha">
+                  <option value="modelo-liso">Liso (Sem linhas)</option>
+                  <option value="modelo-pautado">Pautado (Linhas)</option>
+                  <option value="modelo-milimetrado">Milimetrado (Quadriculado)</option>
+                  <option value="modelo-pontilhado">Pontilhado (Bullet Journal)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- ÁREA DE ESCRITA -->
+            <textarea id="texto-nota-atual" class="folha-escrita folha-negra modelo-pautado" placeholder="Comece a escrever na sua lousa..."></textarea>
+
+            <div class="rodape-editor">
+              <span id="contador-caracteres">0 caracteres</span>
+              <span id="status-salvo" class="status-texto">Pronto</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ABA 2: CALENDÁRIO -->
+      <section id="aba-calendario" class="aba">
+        <div class="calendario-layout">
+          <div class="painel-cal">
+            <div class="nav-mes">
+              <button id="btn-mes-ant" class="btn-sec">◀ Anterior</button>
+              <h3 id="titulo-mes-ano">MÊS ANO</h3>
+              <button id="btn-mes-prox" class="btn-sec">Próximo ▶</button>
+            </div>
+            <div class="dias-semana">
+              <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div>
+            </div>
+            <div id="grade-dias" class="grade-dias"></div>
+          </div>
+
+          <div class="painel-evento">
+            <h3>ORGANIZADOR DO DIA</h3>
+            <div id="data-selecionada-label" class="data-destaque">Selecione um dia</div>
+            <textarea id="texto-evento-dia" placeholder="Anote tarefas, horários, treinos ou lembretes deste dia..."></textarea>
+            <button id="btn-salvar-evento" class="btn-acao full-w">💾 Salvar no Calendário</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 3: CONFIGURAÇÕES -->
+      <section id="aba-config" class="aba">
+        <div class="painel-config">
+          <h2>CONFIGURAÇÕES DO SISTEMA</h2>
+
+          <div class="config-bloco">
+            <h3>🎨 Tema da Interface</h3>
+            <p>Altera as cores das bordas, botões e brilhos do sistema:</p>
+            <div class="grid-temas">
+              <button class="tema-card" data-tema="tema-cyber">Cyber Azul</button>
+              <button class="tema-card" data-tema="tema-roxo">Neon Roxo</button>
+              <button class="tema-card" data-tema="tema-matrix">Matrix Verde</button>
+              <button class="tema-card" data-tema="tema-laranja">Laranja Solar</button>
+            </div>
+          </div>
+
+          <div class="config-bloco">
+            <h3>🔐 Senha de Acesso</h3>
+            <p id="status-senha-config">Status: Desativada</p>
+            <div class="senha-form">
+              <input type="password" id="nova-senha-input" placeholder="Digite a nova senha..." />
+              <button id="btn-definir-senha" class="btn-acao">Salvar Senha</button>
+              <button id="btn-remover-senha" class="btn-perigo">Remover Senha</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
